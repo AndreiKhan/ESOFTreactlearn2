@@ -1,0 +1,122 @@
+.cart {
+  padding: var(--desktop-padding);
+  width: 100%;
+  max-width: 1200px;
+  @media(max-width: 1023px) {
+    padding: 23px var(--tablet-padding);
+  }
+  @media(max-width: 639px) {
+    padding: 24px var(--mobile-padding);
+  }
+  &__title {
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 36px;
+    color: var(--primary-text-color);
+    margin-bottom: 33px;
+  }
+  &__content {
+    display: flex;
+    gap: 32px;
+    @media(max-width: 1023px) {
+      flex-direction: column;
+    }
+  }
+  &__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+  }
+  &__order {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 25px;
+    min-width: 357px;
+    height: fit-content;
+    &-title {
+      font-weight: 500;
+      font-size: 20px;
+      line-height: 30px;
+      color: var(--primary-text-color);
+      margin-bottom: 16px;
+    }
+  }
+  &__summary {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    &-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    &-name {
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--text-color);
+    }
+    &-total {
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--primary-text-color);
+    }
+  }
+  &__total-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+    margin-top: 12px;
+    margin-bottom: 24px;
+  }
+  &__total-text {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--primary-text-color);
+  }
+  &__total__price {
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 28px;
+    color: var(--primary-text-color);
+  }
+  &__buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  &__proceed {
+    width: 100%;
+    &:last-child {
+      background-color: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--primary-text-color);
+    }
+  }
+  &__empty {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 17px;
+    margin: 64px 0;
+    &-text {
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--text-color);
+    }
+    &-button {
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 24px;
+      padding: 11px 19px 13px 21px;
+    }
+  }
+}
