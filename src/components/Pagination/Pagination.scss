@@ -1,0 +1,21 @@
+.pagination {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  &__button {
+    background-color: var(--white-background);
+    color: var(--primary-text-color);
+    border: 1px solid var(--border-color);
+    min-width: 40px;
+    min-height: 40px;
+    &:disabled {
+      color: var(--primary-text-color-50);
+      cursor: default;
+    }
+  }
+  &__button--active {
+    background-color: var(--primary-button-color);
+    color: var(--white-text);
+  }
+}

@@ -26,13 +26,10 @@
   }
   &__offer {
     display: flex;
-    align-items: flex-end;
-    gap: 23px;
+    flex-direction: column;
+    gap: 5px;
   }
   &__time {
-    position: absolute;
-    bottom: 16px;
-    right: 40px;
     // font-family: Liberation Mono;
     font-weight: 700;
     font-size: 18px;
@@ -46,5 +43,20 @@
     img {
       display: block;
     }
+  }
+  &__buttons {
+    margin-top: 5px;
+    display: flex;
+    justify-content: space-around;
+  }
+  &__button {
+    &:disabled {
+      background-color: var(--border-color);
+      cursor: default;
+      color: var(--primary-text-color-50);
+    }
+  }
+  &__button--active {
+    box-shadow: 0 0 15px var(--white-background);
   }
 }
