@@ -1,14 +1,16 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import '@/pages/TvListing.scss'
 import Filters from '@/components/Filters'
 import SpecialDeal from '@/components/SpecialDeal'
 import Dropdown from '@/components/Dropdown'
 import ProductCard from '@/components/ProductCard'
+import { Pagination, WeatherWidget, Modal } from '@/components'
 import { products } from '@/data/products'
 
 const sorts = ['Low to High', 'High to Low']
 const categoryProducts = products.filter((product) => product.category === 'tv')
 const brands = ['All Brands', ...new Set(categoryProducts.map(product => product.brand))];
+const productsOnPage = 4;
 
 function TvListing({ cart, setCart }) {
   const [sort, setSort] = useState('Low to High')
@@ -16,11 +18,20 @@ function TvListing({ cart, setCart }) {
   const [min, setMin] = useState('')
   const [max, setMax] = useState('')
   const [visibleProducts, setVisibleProducts] = useState(categoryProducts)
+  const [page, setPage] = useState(1)
+
+  const pageProducts = useMemo(() => {
+    const startIndex = (page - 1) * productsOnPage;
+    return visibleProducts.slice(startIndex, startIndex + productsOnPage)
+  }, [visibleProducts, page])
+
+  const totalPages = Math.ceil(visibleProducts.length / productsOnPage)
 
   const applyFilters = (brand, min, max, sort) => {
     const minNum = min === '' ? 0 : Number(min)
     const maxNum = max === '' ? 5000 : Number(max)
     const direction = sort === 'Low to High' ? 1 : -1
+    setPage(1)
 
     const filtered = categoryProducts
       .filter((product) => brand === 'All Brands' || product.brand === brand)
@@ -54,6 +65,8 @@ function TvListing({ cart, setCart }) {
           onApply={applyChanges}
         />
         <SpecialDeal />
+        <WeatherWidget />
+        <Modal />
       </aside>
       <div className='home__container'>
         <div className='home__header'>
@@ -69,7 +82,7 @@ function TvListing({ cart, setCart }) {
           </div>
         </div>
         <div className='home__catalog'>
-          {visibleProducts.map((product) => (
+          {pageProducts.map((product) => (
             <ProductCard
               key={product.id}
               product={product}
@@ -78,6 +91,13 @@ function TvListing({ cart, setCart }) {
             />
           ))}
         </div>
+        {totalPages > 1 &&
+          <Pagination
+            page={page}
+            totalPages={totalPages}
+            onChange={setPage}
+          />
+        }
       </div>
     </div>
   )
